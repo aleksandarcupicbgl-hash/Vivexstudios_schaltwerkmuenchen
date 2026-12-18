@@ -1,7 +1,7 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Carnival (deal 3/3, seed caf-bar-nchen-urbaner-0b2b·394d4de3·2026-12-18·r0) · job: visit · draw: 0d411b
  * hero: Poster (a sticker canvas over the bar photographed in green duotone: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks, and the owner's name sprayed as a tag on the to-go band, around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
  * axes: light/display-heavy/chromatic-orange · copy: verbatim (the owner's drinks menu) · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, five stickers in motion is loud for a still theme; they drift slowly in loose loops (12 to 19s), stop off-screen and under reduced motion, and carry a pause control */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, five stickers in motion is loud for a still theme; they move at ten frames a second like drawn animation, boil, pop in and hop when touched, with steam, bubbles, sparks and one speech bubble; all of it stops off-screen and under reduced motion, behind a pause control */
 /* Hallmark · answered F20 · a price list reads down in two columns; an odd count of drinks leaves one on the last row by nature */
 /* Hallmark · waive 6b · wordmark, line and actions centred under floating stickers · the owner asked for a centred sticker poster after their Slush reference, and the stickers break the axis */
 /* Hallmark · dismissed 23 · posture is full-palette as stamped: Carnival fills whole fields with its two accents, the green hero and the orange wordmark are those fields */
@@ -67,20 +67,47 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .hero__side { position: relative; z-index: 1; pointer-events: none; min-width: 0; }
 .hero__side--l { grid-area: l; }
 .hero__side--r { grid-area: r; }
-/* each sticker sits at its own spot (--x, --y: its centre in the side column) and wanders a loose loop around it (--dx, --dy) */
-.sticker { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); transform: rotate(var(--r, 0deg)); animation: drift var(--float-dur, 16s) var(--ease-in-out) var(--float-delay, 0s) infinite; }
-.sticker--cappuccino { --x: 40%; --y: 26%; --r: -12deg; --dx: 22px; --dy: 26px; --float-dur: 17s; width: min(62%, 12rem, 24vh); }
-.sticker--matcha { --x: 70%; --y: 66%; --r: -8deg; --dx: -18px; --dy: 30px; --float-dur: 14s; --float-delay: -5s; width: min(34%, 7rem, 15vh); }
-.sticker--acai { --x: 70%; --y: 18%; --r: 10deg; --dx: -20px; --dy: 24px; --float-dur: 15s; --float-delay: -3s; width: min(40%, 8.5rem, 18vh); }
-.sticker--hugo { --x: 24%; --y: 46%; --r: 14deg; --dx: 16px; --dy: -28px; --float-dur: 12s; --float-delay: -7s; width: min(20%, 4.5rem, 12vh); }
-.sticker--poke-bowl { --x: 62%; --y: 75%; --r: 6deg; --dx: 24px; --dy: -20px; --float-dur: 19s; --float-delay: -9s; width: min(58%, 12rem, 24vh); }
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
-  25% { transform: translate3d(var(--dx), calc(var(--dy) * -1), 0) rotate(calc(var(--r, 0deg) + 7deg)); }
-  50% { transform: translate3d(calc(var(--dx) * -0.5), var(--dy), 0) rotate(calc(var(--r, 0deg) - 5deg)); }
-  75% { transform: translate3d(calc(var(--dx) * -1), calc(var(--dy) * -0.4), 0) rotate(calc(var(--r, 0deg) + 3deg)); }
-}
-[data-loop]:not(.is-running) .sticker { animation-play-state: paused; }
+/* each sticker sits at its own spot (--x, --y: its centre in the side column); main.js walks it round a loose loop inside --dx, --dy at ten frames a second, comic style. The image boils, pops in with squash and stretch, and hops when touched */
+.sticker { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; transform: rotate(var(--r, 0deg)); pointer-events: auto; }
+.sticker > img { display: block; width: 100%; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); animation: pop 0.7s var(--ease-out) var(--pop, 0s) both, boil 0.5s step-end var(--pop, 0s) infinite; }
+.sticker.is-hit > img { animation: pop 0.7s var(--ease-out) var(--pop, 0s) both, boil 0.5s step-end var(--pop, 0s) infinite, hop 0.6s steps(6, jump-none); }
+.sticker--cappuccino { --pop: 0.1s; --x: 40%; --y: 26%; --r: -12deg; --dx: 22px; --dy: 26px; width: min(62%, 12rem, 24vh); }
+.sticker--matcha { --pop: 0.35s; --x: 60%; --y: 66%; --r: -8deg; --dx: -18px; --dy: 30px; width: min(34%, 7rem, 15vh); }
+.sticker--acai { --pop: 0.2s; --x: 70%; --y: 18%; --r: 10deg; --dx: -20px; --dy: 24px; width: min(40%, 8.5rem, 18vh); }
+.sticker--hugo { --pop: 0.5s; --x: 24%; --y: 46%; --r: 14deg; --dx: 16px; --dy: -28px; width: min(20%, 4.5rem, 12vh); }
+.sticker--poke-bowl { --pop: 0.65s; --x: 62%; --y: 75%; --r: 6deg; --dx: 24px; --dy: -20px; width: min(58%, 12rem, 24vh); }
+@keyframes pop { 0% { scale: 0; } 55% { scale: 1.18 0.84; } 78% { scale: 0.92 1.08; } 100% { scale: 1; } }
+@keyframes boil { 0% { rotate: -1deg; } 33% { rotate: 1.2deg; } 66% { rotate: -0.3deg; } }
+@keyframes hop { 0% { translate: 0 0; scale: 1; } 20% { scale: 1.16 0.82; } 50% { translate: 0 -16%; scale: 0.9 1.12; } 80% { translate: 0 0; scale: 1.1 0.9; } 100% { scale: 1; } }
+/* drawn extras that ride along with their sticker */
+.fx { position: absolute; pointer-events: none; overflow: visible; filter: drop-shadow(2px 2px 0 var(--color-ink)); }
+.fx path, .fx circle { fill: none; stroke: var(--color-paper); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.fx--steam { left: 22%; top: -34%; width: 56%; }
+.fx--steam path { animation: steam 2.4s steps(8) infinite; }
+.fx--steam path:nth-child(2) { animation-delay: -0.8s; }
+.fx--steam path:nth-child(3) { animation-delay: -1.6s; }
+@keyframes steam { 0% { transform: translateY(8px); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+.fx--speed { left: -38%; top: 34%; width: 32%; }
+.fx--speed path { animation: flick 0.6s step-end infinite; }
+.fx--speed path:nth-child(2) { animation-delay: -0.2s; }
+.fx--speed path:nth-child(3) { animation-delay: -0.4s; }
+@keyframes flick { 0% { opacity: 1; } 50% { opacity: 0.2; } }
+.fx--spark { width: 30%; }
+.fx--spark path { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 1.2; }
+.fx--spark-1 { right: -20%; top: -10%; animation: twinkle 1.8s steps(4) infinite; }
+.fx--spark-2 { left: -24%; top: 34%; width: 22%; animation: twinkle 1.8s steps(4) -0.6s infinite; }
+.fx--spark-3 { right: -16%; top: 58%; width: 18%; animation: twinkle 1.8s steps(4) -1.2s infinite; }
+@keyframes twinkle { 0%, 100% { scale: 0.3; rotate: 0deg; } 50% { scale: 1; rotate: 45deg; } }
+.fx--bubbles { left: -10%; top: -30%; width: 120%; }
+.fx--bubbles circle { stroke-width: 3; animation: rise 2s steps(8) infinite; }
+.fx--bubbles circle:nth-child(2) { animation-delay: -0.5s; }
+.fx--bubbles circle:nth-child(3) { animation-delay: -1s; }
+.fx--bubbles circle:nth-child(4) { animation-delay: -1.5s; }
+@keyframes rise { 0% { transform: translateY(10px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-12px); opacity: 0; } }
+.fx--say { right: 4%; top: -16%; padding: 0.2em 0.5em; font: 800 clamp(0.875rem, 1.4vw, 1.25rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-ink); background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: 0.6em; rotate: 10deg; filter: drop-shadow(3px 3px 0 var(--color-ink)); animation: say 6s steps(1, end) infinite; }
+.fx--say::after { content: ""; position: absolute; left: 22%; bottom: -0.5em; width: 0.7em; height: 0.7em; background: var(--color-paper); border: solid var(--color-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) skew(10deg, 10deg); }
+@keyframes say { 0%, 55% { scale: 0; } 57% { scale: 1.25; } 60%, 92% { scale: 1; } 95%, 100% { scale: 0; } }
+html.js [data-loop]:not(.is-running) :is(.sticker > img, .fx, .fx *, .fx::after) { animation-play-state: paused; }
 .hero__pause {
   position: absolute; right: var(--gutter); bottom: var(--space-lg); z-index: 3; min-height: 44px; padding: 0 var(--space-md);
   border: var(--rule-bar) solid var(--color-accent-2-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-accent-2-ink);
@@ -91,7 +118,7 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .hero__pause:focus-visible { outline: 3px solid var(--color-focus-on-band); outline-offset: 3px; }
 .hero__pause:disabled { opacity: 0.55; cursor: not-allowed; }
 html:not(.js) .hero__pause { display: none; }
-@media (prefers-reduced-motion: reduce) { .sticker { animation: none; transform: rotate(var(--r, 0deg)); } .hero__pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sticker > img, .fx, .fx * { animation: none; } .hero__pause { display: none; } }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
 
 /* ---------- karte: the switcher ---------- */
@@ -228,7 +255,7 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
   .sticker--cappuccino { --x: 28%; --y: 52%; width: min(8rem, 27vw); }
   .sticker--matcha { --x: 76%; --y: 40%; --dx: -10px; width: min(5rem, 16vw); }
   .sticker--acai { --x: 18%; --y: 56%; width: min(6rem, 20vw); }
-  .sticker--hugo { --x: 49%; --y: 40%; --dy: -8px; width: min(3.25rem, 10vw); }
+  .sticker--hugo { --x: 49%; --y: 52%; --dy: -8px; width: min(3.25rem, 10vw); }
   .sticker--poke-bowl { --x: 78%; --y: 50%; --dx: -10px; width: min(8rem, 27vw); }
   .hero__pause { bottom: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); }
   .hero__stage { padding-block: var(--space-lg); padding-inline: var(--gutter); }
