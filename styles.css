@@ -70,7 +70,7 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .sticker { display: block; max-width: 100%; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); animation: float var(--float-dur, 9s) var(--ease-in-out) var(--float-delay, 0s) infinite alternate; }
 .sticker--cappuccino { --r: -12deg; --float-dur: 9s; width: min(11rem, 17vmin); }
 .sticker--matcha { --r: -8deg; --float-dur: 10s; --float-delay: -2s; width: min(7rem, 11vmin); }
-.sticker--acai-lotus { --r: 10deg; --float-dur: 10s; --float-delay: -3s; width: min(8.5rem, 13vmin); }
+.sticker--acai { --r: 10deg; --float-dur: 10s; --float-delay: -3s; width: min(8.5rem, 13vmin); }
 .sticker--hugo { --r: 8deg; --float-dur: 11s; --float-delay: -6s; width: min(4.5rem, 7vmin); }
 .sticker--poke-bowl { --r: 6deg; --float-dur: 12s; --float-delay: -5s; width: min(12rem, 19vmin); }
 @keyframes float {
@@ -147,6 +147,10 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 .teller__head .lead { grid-column: 8 / -1; }
 .teller__set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .teller__set .photo { aspect-ratio: 4 / 5; }
+.photo--cut { background: var(--color-paper-2); }
+.photo--cut > img { inset: var(--space-xl); width: calc(100% - 2 * var(--space-xl)); height: calc(100% - 2 * var(--space-xl)); object-fit: contain; filter: saturate(1.1) contrast(1.05) drop-shadow(6px 6px 0 var(--color-ink)); }
+.teller__set li:nth-child(1) .photo--cut { background: var(--color-paper-3); }
+.teller__set li:nth-child(3) .photo--cut { background: var(--color-paper-3); }
 .teller__set li:nth-child(2) { transform: rotate(-1deg); }
 
 /* ---------- to go: the green band ---------- */
@@ -220,7 +224,7 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
   .hero__stage { padding-block: var(--space-lg); padding-inline: var(--gutter); }
   .sticker--cappuccino { width: min(8rem, 28vw); }
   .sticker--matcha { width: min(5rem, 17vw); }
-  .sticker--acai-lotus { width: min(6rem, 21vw); }
+  .sticker--acai { width: min(6rem, 21vw); }
   .sticker--hugo { width: min(3.25rem, 11vw); }
   .sticker--poke-bowl { width: min(8rem, 28vw); }
   .hero__pause { bottom: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); }
