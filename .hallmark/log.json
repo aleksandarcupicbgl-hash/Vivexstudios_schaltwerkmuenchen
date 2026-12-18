@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "Photographic",
+  "theme": "carnival",
+  "axes": "light/display-heavy/chromatic-orange",
+  "hero": "Poster diptych",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "photographs, owner 11",
+  "photos": [],
+  "entry": "switcher",
+  "fingerprint": "photographic-poster-switcher-showcase-statement-rail-rows",
+  "sections": [
+   "hero",
+   "switcher",
+   "grid",
+   "statement",
+   "rail",
+   "rows",
+   "footer"
+  ],
+  "signature": "Tag/Abend diptych and switcher",
+  "waived": [],
+  "prompt": "Schaltwerk Café Bar München",
+  "date": "2026-12-18",
+  "mode": "build"
+ }
+]

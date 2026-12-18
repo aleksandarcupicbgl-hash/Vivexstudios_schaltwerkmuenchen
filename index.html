@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schaltwerk Café Bar, Tulbeckstraße München</title>
+<meta name="description" content="Café Bar an der Tulbeckstraße in München: Kaffee und Bowls am Tag, Spritz und Longdrinks am Abend, alles auch zum Mitnehmen.">
+<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="./" aria-label="Schaltwerk Café Bar, Startseite">Schaltwerk</a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="#karte">Karte</a></li>
+        <li><a href="#raeume">Räume</a></li>
+        <li><a href="#anfahrt">Anfahrt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__pics">
+      <figure class="hero__pic" data-slot="hero-tag" data-alt="Der grüne Raum bei Tageslicht">
+        <img src="images/raum-gruen.webp" srcset="images/raum-gruen-640.webp 640w, images/raum-gruen.webp 1200w" sizes="(min-width: 60rem) 50vw, 50vw" width="1200" height="1600" alt="Der grüne Gastraum mit Pendelleuchten, Bildern und Tischen mit Graffiti-Platten" fetchpriority="high" style="object-position: 50% 45%">
+      </figure>
+      <figure class="hero__pic" data-slot="hero-abend" data-alt="Die Graffiti-Theke mit beleuchtetem Flaschenregal">
+        <img src="images/theke.webp" srcset="images/theke-640.webp 640w, images/theke.webp 1200w" sizes="(min-width: 60rem) 50vw, 50vw" width="1200" height="1600" alt="Die Theke mit orangem Graffiti, Barhocker und beleuchtetem Flaschenregal unter den Kreidetafeln" fetchpriority="high" style="object-position: 40% 55%">
+      </figure>
+    </div>
+    <div class="hero__stage container">
+      <div class="hero__plate">
+        <h1 id="hero-title">Kaffee am Tag.<br>Spritz am Abend.</h1>
+        <p class="lead">Eckcafé an der Tulbeckstraße, Graffiti an der Theke, Bowls zum Mittag.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#anfahrt">Route planen</a>
+          <a class="btn" href="#karte">Zur Karte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="karte" id="karte" aria-labelledby="karte-title">
+    <div class="container">
+      <div class="karte__head">
+        <h2 id="karte-title">Von der Siebträger&shy;maschine bis zum Gin.</h2>
+        <div class="seg" role="tablist" aria-label="Karte nach Tageszeit">
+          <button type="button" role="tab" id="tab-tag" aria-controls="panel-tag" aria-selected="true">Am Tag</button>
+          <button type="button" role="tab" id="tab-abend" aria-controls="panel-abend" aria-selected="false" tabindex="-1">Am Abend</button>
+        </div>
+      </div>
+
+      <div class="karte__panel" role="tabpanel" id="panel-tag" aria-labelledby="tab-tag">
+        <dl class="rows">
+          <div class="row"><dt>Kaffee</dt><dd>Cappuccino und Latte mit Latte Art, Espresso, auch im Becher zum Mitnehmen</dd></div>
+          <div class="row"><dt>Matcha</dt><dd>Iced Matcha Latte auf Erdbeerpüree</dd></div>
+          <div class="row"><dt>Açaí</dt><dd>Im Becher geschichtet mit Chia&shy;pudding, Granola, Beeren und Banane</dd></div>
+          <div class="row"><dt>Bowls</dt><dd>Poke-Bowl mit Lachs und Salat mit gebratenem Hähnchen</dd></div>
+          <div class="row"><dt>Heiß</dt><dd>Heiße Schokolade mit Sahne, frischer Ingwertee, heiße Zitrone, Grog</dd></div>
+        </dl>
+      </div>
+
+      <div class="karte__panel" role="tabpanel" id="panel-abend" aria-labelledby="tab-abend">
+        <dl class="rows">
+          <div class="row"><dt>Spritz</dt><dd>Aperol, Campari, Sarti und Hugo mit frischer Minze</dd></div>
+          <div class="row"><dt>Longdrinks</dt><dd>Gin mit Gordon’s oder Tanqueray, Cuba Libre, Campari Orange, Absolut Vodka</dd></div>
+          <div class="row"><dt>Wein</dt><dd>Prosecco Frizzante, Rosé, Merlot, Grüner Veltliner, Chardonnay, Weinschorle</dd></div>
+          <div class="row"><dt>Bier</dt><dd>Erdinger Weißbräu, an der Theke und zum Mitnehmen</dd></div>
+          <div class="row"><dt>Ohne</dt><dd>Fritz-Kola und Fritz-Limo, im Winter Glühwein</dd></div>
+        </dl>
+      </div>
+      <p class="karte__note">Preise stehen auf den Kreidetafeln an der Theke.</p>
+    </div>
+  </section>
+
+  <section class="teller" id="essen" aria-labelledby="teller-title">
+    <div class="container">
+      <div class="teller__head">
+        <h2 id="teller-title">Mittags auf dem Teller.</h2>
+        <p class="lead">Bowls und Salate frisch angerichtet, Açaí im Becher für unterwegs.</p>
+      </div>
+      <ul class="teller__set" role="list">
+        <li>
+          <figure>
+            <div class="photo" data-slot="teller-1" data-alt="Poke-Bowl von oben">
+              <img src="images/poke-bowl.webp" srcset="images/poke-bowl-640.webp 640w, images/poke-bowl.webp 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="1600" loading="lazy" alt="Poke-Bowl mit gebratenem Lachs, Edamame, Avocado, Gurke, Karotte, Brokkoli und Nori" style="object-position: 50% 52%">
+            </div>
+            <figcaption>Poke-Bowl mit Lachs, Edamame und Avocado</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="photo" data-slot="teller-2" data-alt="Salat mit Hähnchen von oben">
+              <img src="images/salat.webp" srcset="images/salat-640.webp 640w, images/salat.webp 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="960" loading="lazy" alt="Salat mit gebratenem Hähnchen, Röstzwiebeln, Rote Bete, Tomate, Gurke und Chili auf gelbem Teller" style="object-position: 45% 50%">
+            </div>
+            <figcaption>Salat mit Hähnchen, Rote Bete und Chili</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="photo" data-slot="teller-3" data-alt="Açaí-Becher mit Keks">
+              <img src="images/acai-lotus.webp" srcset="images/acai-lotus-640.webp 640w, images/acai-lotus.webp 1200w" sizes="(min-width: 60rem) 30vw, 100vw" width="1200" height="1600" loading="lazy" alt="Açaí-Becher mit Chiaschicht, Granola, Heidelbeeren, Erdbeeren, Banane und einem Karamellkeks" style="object-position: 50% 45%">
+            </div>
+            <figcaption>Açaí mit Granola, Beeren und Karamellkeks</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="togo" aria-labelledby="togo-title">
+    <div class="container togo__inner">
+      <h2 id="togo-title" class="togo__line">Alles geht auch zum Mitnehmen.</h2>
+      <p class="lead">Kaffee, Spritz, Bier, Fritz-Kola und heiße Getränke, über die Theke und raus auf die Straße.</p>
+    </div>
+  </section>
+
+  <section class="raeume" id="raeume" aria-labelledby="raeume-title">
+    <div class="container">
+      <h2 id="raeume-title">Grüne Wand, roter Boden.</h2>
+    </div>
+    <ul class="rail" tabindex="0" role="list" aria-label="Fotos der Räume, seitlich scrollbar">
+      <li><figure><div class="photo" data-slot="raum-1" data-alt="Die Theke von der Seite"><img src="images/theke-front.webp" srcset="images/theke-front-640.webp 640w, images/theke-front.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Die Theke mit Siebträgermaschine, Mühle, Flaschenregal und rotem Herrnhuter Stern im Fenster"></div><figcaption>Die Theke mit Siebträger und Flaschenregal</figcaption></figure></li>
+      <li><figure><div class="photo" data-slot="raum-2" data-alt="Der helle Raum"><img src="images/raum-hell.webp" srcset="images/raum-hell-640.webp 640w, images/raum-hell.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Der helle Raum mit Sitzbank, Pendelleuchten und Blick durch die Tür zur Theke"></div><figcaption>Der helle Raum mit Bank und Blick zur Theke</figcaption></figure></li>
+      <li><figure><div class="photo" data-slot="raum-3" data-alt="Lounge-Ecke mit Sofa"><img src="images/theke-lounge.webp" srcset="images/theke-lounge-640.webp 640w, images/theke-lounge.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Ledersofa neben dem Fritz-Kola-Kühlschrank, dahinter die Stufen in den grünen Raum"></div><figcaption>Ledersofa neben dem Kühlschrank</figcaption></figure></li>
+      <li><figure><div class="photo" data-slot="raum-4" data-alt="Das Eckhaus von außen"><img src="images/aussen.webp" srcset="images/aussen-640.webp 640w, images/aussen.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Das gelbe Eckhaus mit violettem Schaltwerk-Schild, Bänken an der Fassade und Kreidetafel vor der Tür" style="object-position: 50% 60%"></div><figcaption>Die Ecke von außen, mit Bänken an der Fassade</figcaption></figure></li>
+      <li><figure><div class="photo" data-slot="raum-5" data-alt="Cappuccino mit Latte Art"><img src="images/cappuccino-2.webp" srcset="images/cappuccino-2-640.webp 640w, images/cappuccino-2.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Cappuccino mit Latte Art auf dem Gitter der Siebträgermaschine"></div><figcaption>Cappuccino, direkt von der Maschine</figcaption></figure></li>
+      <li><figure><div class="photo" data-slot="raum-6" data-alt="Hugo mit Minze"><img src="images/spritz.webp" srcset="images/spritz-640.webp 640w, images/spritz.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="872" height="1600" loading="lazy" alt="Hugo mit Limette, Minze und Eis im Weinglas auf der Theke" style="object-position: 50% 35%"></div><figcaption>Hugo mit Limette und Minze</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="anfahrt" id="anfahrt" aria-labelledby="anfahrt-title">
+    <div class="container anfahrt__grid">
+      <div class="anfahrt__head">
+        <h2 id="anfahrt-title">Tulbeck&shy;straße 13.</h2>
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Tulbeckstra%C3%9Fe+13%2C+80339+M%C3%BCnchen" rel="noopener" target="_blank">Route in Google Maps</a>
+      </div>
+      <dl class="rows rows--visit">
+        <div class="row"><dt>Adresse</dt><dd>Schaltwerk Café Bar<br>Tulbeckstr. 13, 80339 München</dd></div>
+        <div class="row"><dt>Geöffnet</dt><dd><span class="fill" data-fill="hours">Öffnungszeiten folgen</span></dd></div>
+        <div class="row"><dt>Vor der Tür</dt><dd>Bänke an der Fassade, kleine Tische und die Kreidetafel mit allem zum Mitnehmen</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark" aria-hidden="true">Schaltwerk</p>
+    <div class="footer__row">
+      <p>Café Bar<br>Tulbeckstr. 13, 80339 München</p>
+      <ul class="footer__links" role="list">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="visit-bar" role="region" aria-label="Heute geöffnet">
+  <div class="container visit-bar__inner">
+    <p><span class="visit-bar__label">Heute</span> <span class="fill" data-fill="hours-today">Öffnungszeiten folgen</span></p>
+    <p class="visit-bar__addr">Tulbeckstr. 13</p>
+    <a class="btn btn--primary btn--small" href="#anfahrt">Anfahrt</a>
+  </div>
+</div>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="main.js" defer></script>
+</body>
+</html>
