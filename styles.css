@@ -1,8 +1,10 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Carnival (deal 3/3, seed caf-bar-nchen-urbaner-0b2b·394d4de3·2026-12-18·r0) · job: visit · draw: 0d411b
- * hero: Poster (a full-bleed diptych, day room and night bar) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the Tag/Abend diptych, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
+ * hero: Poster (a sticker canvas: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
  * axes: light/display-heavy/chromatic-orange · copy: verbatim (the owner's drinks menu) · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, the sticky visit bar can sit on the plate; it slides in only once the hero has scrolled past */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, five stickers in motion is loud for a still theme; they float slowly (9 to 12s), stop off-screen and under reduced motion, and carry a pause control */
 /* Hallmark · answered F20 · a price list reads down in two columns; an odd count of drinks leaves one on the last row by nature */
+/* Hallmark · waive 6b · wordmark, line and actions centred under floating stickers · the owner asked for a centred sticker poster after their Slush reference, and the stickers break the axis */
+/* Hallmark · dismissed 23 · posture is full-palette as stamped: Carnival fills whole fields with its two accents, the green hero and the orange wordmark are those fields */
 /* Hallmark · dismissed F4 · the inked tab is the selected state of the Tag/Abend switcher, not a second primary button */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -47,18 +49,43 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .nav__links a:hover { background-size: 100% 2px; }
 .wordmark:focus-visible, .nav__links a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
-/* ---------- hero: the diptych poster ---------- */
-.hero { position: relative; min-height: calc(100dvh - 66px); display: grid; isolation: isolate; border-bottom: var(--rule-bar) solid var(--color-ink); }
-.hero__pics { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.hero__pic { position: relative; margin: 0; height: 100%; }
-.hero__pic + .hero__pic { border-left: var(--rule-bar) solid var(--color-ink); }
-.hero__stage { position: relative; z-index: 2; display: flex; align-items: flex-end; padding-block: var(--space-2xl); }
-.hero__plate {
-  max-width: min(100%, 62rem); padding: var(--space-xl) var(--space-xl) var(--space-xl);
-  background: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card); box-shadow: 8px 8px 0 var(--color-ink);
+/* ---------- hero: the sticker poster ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 66px); display: grid; place-items: center; background: var(--color-accent-2); color: var(--color-accent-2-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.hero::before { content: ""; position: absolute; left: 0; bottom: 0; width: min(40%, 34rem); height: 55%; background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.45; pointer-events: none; z-index: -1; }
+.hero::after { content: ""; position: absolute; right: 0; top: 0; width: min(30%, 26rem); height: 40%; background-image: radial-gradient(var(--color-accent) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.35; pointer-events: none; z-index: -1; }
+.hero__stage { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding-block: var(--space-3xl); }
+.hero__mark {
+  max-width: none; white-space: nowrap; font-size: clamp(3.5rem, 17.5vw, 17rem); line-height: 1; letter-spacing: 0.01em;
+  color: var(--color-accent); -webkit-text-stroke: 0.035em var(--color-ink); paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 var(--color-ink);
 }
-.hero h1 { max-width: none; font-size: clamp(3.5rem, 7vw, 7.5rem); line-height: 1; letter-spacing: 0.005em; }
-.hero .lead { margin-top: var(--space-md); max-width: 44ch; }
+.hero__line { margin-top: var(--space-lg); font: 800 var(--text-section)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-accent-2-ink); }
+.hero .actions { justify-content: center; margin-top: var(--space-xl); }
+.hero .btn:focus-visible { outline-color: var(--color-focus-on-band); }
+
+.hero__stickers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sticker { position: absolute; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); animation: float var(--float-dur, 9s) var(--ease-in-out) var(--float-delay, 0s) infinite alternate; }
+.sticker--cappuccino { --r: -12deg; --float-dur: 9s; width: clamp(5.5rem, 12vw, 12rem); left: 9%; top: 8%; }
+.sticker--acai-lotus { --r: 10deg; --float-dur: 10s; --float-delay: -3s; width: clamp(5rem, 11vw, 11rem); right: 10%; top: 6%; }
+.sticker--hugo { --r: 8deg; --float-dur: 11s; --float-delay: -6s; width: clamp(3.5rem, 7vw, 7rem); right: 5%; top: 40%; }
+.sticker--matcha { --r: -8deg; --float-dur: 10s; --float-delay: -2s; width: clamp(4rem, 8vw, 8rem); left: 4%; bottom: 10%; }
+.sticker--poke-bowl { --r: 6deg; --float-dur: 12s; --float-delay: -5s; width: clamp(7rem, 15vw, 15rem); right: 14%; bottom: 6%; }
+@keyframes float {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to { transform: translate3d(0, -18px, 0) rotate(calc(var(--r, 0deg) * -0.6)); }
+}
+[data-loop]:not(.is-running) .sticker { animation-play-state: paused; }
+.hero__pause {
+  position: absolute; right: var(--gutter); bottom: var(--space-lg); z-index: 3; min-height: 44px; padding: 0 var(--space-md);
+  border: var(--rule-bar) solid var(--color-accent-2-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-accent-2-ink);
+  font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.hero__pause:hover { background: var(--color-accent-2-ink); color: var(--color-accent-2); }
+.hero__pause:active { background: var(--color-paper-3); color: var(--color-ink); }
+.hero__pause:focus-visible { outline: 3px solid var(--color-focus-on-band); outline-offset: 3px; }
+.hero__pause:disabled { opacity: 0.55; cursor: not-allowed; }
+html:not(.js) .hero__pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; transform: rotate(var(--r, 0deg)); } .hero__pause { display: none; } }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
 
 /* ---------- karte: the switcher ---------- */
@@ -175,11 +202,15 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
-  .hero { min-height: 0; display: block; }
-  .hero__pics { position: relative; inset: auto; }
-  .hero__pic { aspect-ratio: 3 / 4; height: auto; }
-  .hero__stage { margin-top: calc(-1 * var(--space-xl)); padding-block: 0 var(--space-2xl); }
-  .hero__plate { padding: var(--space-lg); box-shadow: var(--shadow-card); }
+  .hero { min-height: min(calc(100dvh - 66px), 52rem); }
+  .hero__stage { padding-block: var(--space-4xl); }
+  .sticker--cappuccino { left: 4%; top: 4%; }
+  .sticker--acai-lotus { right: 5%; top: 5%; }
+  .sticker--hugo { right: auto; left: 44%; top: 3%; }
+  .sticker--matcha { left: 3%; bottom: 7%; }
+  .sticker--poke-bowl { right: 6%; bottom: 9%; }
+  .hero__pause { bottom: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); }
+  .hero__line { font-size: var(--text-2xl); }
   .prices { grid-template-columns: minmax(0, 1fr); }
   .karte__legend dl { grid-template-columns: minmax(0, 1fr); }
   .row dt { grid-column: 1 / -1; }

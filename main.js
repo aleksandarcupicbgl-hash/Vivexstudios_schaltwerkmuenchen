@@ -40,3 +40,16 @@
   if (!bar || !hero) return;
   new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', !e.isIntersecting), { threshold: 0.15 }).observe(hero);
 })();
+
+// Floating stickers: run only while visible, pause on hover, focus and on request.
+document.querySelectorAll('[data-loop]').forEach((el) => {
+  const btn = el.querySelector('[data-loop-toggle]');
+  const s = { seen: false, hover: false, focus: false, held: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  const sync = () => {
+    el.classList.toggle('is-running', s.seen && !s.hover && !s.focus && !s.held);
+    if (btn) btn.textContent = s.held ? 'Animation abspielen' : 'Animation pausieren';
+  };
+  if (btn) btn.addEventListener('click', () => { s.held = !s.held; sync(); });
+  [['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(([t, k, v]) => el.addEventListener(t, () => { s[k] = v; sync(); }));
+  new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(el);
+});

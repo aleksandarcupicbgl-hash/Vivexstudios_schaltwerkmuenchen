@@ -27,25 +27,23 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__pics">
-      <figure class="hero__pic" data-slot="hero-tag" data-alt="Der grüne Raum bei Tageslicht">
-        <img src="images/raum-gruen.webp" srcset="images/raum-gruen-640.webp 640w, images/raum-gruen.webp 1200w" sizes="(min-width: 60rem) 50vw, 50vw" width="1200" height="1600" alt="Der grüne Gastraum mit Pendelleuchten, Bildern und Tischen mit Graffiti-Platten" fetchpriority="high" style="object-position: 50% 45%">
-      </figure>
-      <figure class="hero__pic" data-slot="hero-abend" data-alt="Die Graffiti-Theke mit beleuchtetem Flaschenregal">
-        <img src="images/theke.webp" srcset="images/theke-640.webp 640w, images/theke.webp 1200w" sizes="(min-width: 60rem) 50vw, 50vw" width="1200" height="1600" alt="Die Theke mit orangem Graffiti, Barhocker und beleuchtetem Flaschenregal unter den Kreidetafeln" fetchpriority="high" style="object-position: 40% 55%">
-      </figure>
+  <section class="hero" aria-labelledby="hero-title" data-loop>
+    <div class="hero__stickers" aria-hidden="true">
+      <img class="sticker sticker--cappuccino" src="images/sticker/cappuccino.webp" width="618" height="628" alt="" decoding="async" fetchpriority="high">
+      <img class="sticker sticker--hugo" src="images/sticker/hugo.webp" width="254" height="628" alt="" decoding="async" fetchpriority="high">
+      <img class="sticker sticker--matcha" src="images/sticker/matcha.webp" width="358" height="628" alt="" decoding="async" fetchpriority="high">
+      <img class="sticker sticker--acai-lotus" src="images/sticker/acai-lotus.webp" width="463" height="628" alt="" decoding="async" fetchpriority="high">
+      <img class="sticker sticker--poke-bowl" src="images/sticker/poke-bowl.webp" width="628" height="620" alt="" decoding="async" fetchpriority="high">
     </div>
     <div class="hero__stage container">
-      <div class="hero__plate">
-        <h1 id="hero-title">Kaffee am Tag.<br>Spritz am Abend.</h1>
-        <p class="lead">Eckcafé an der Tulbeckstraße, Graffiti an der Theke, Bowls zum Mittag.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="#anfahrt">Route planen</a>
-          <a class="btn" href="#karte">Zur Karte</a>
-        </div>
+      <h1 id="hero-title" class="hero__mark">Schaltwerk</h1>
+      <p class="hero__line">Kaffee am Tag. Spritz am Abend.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#karte">Zur Karte</a>
+        <a class="btn" href="#anfahrt">Route planen</a>
       </div>
     </div>
+    <button class="hero__pause" type="button" data-loop-toggle>Animation pausieren</button>
   </section>
 
   <section class="karte" id="karte" aria-labelledby="karte-title">
