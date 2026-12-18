@@ -1,5 +1,5 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Carnival (deal 3/3, seed caf-bar-nchen-urbaner-0b2b·394d4de3·2026-12-18·r0) · job: visit · draw: 0d411b
- * hero: Poster (a sticker canvas: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
+ * hero: Poster (a sticker canvas over the bar photographed in green duotone: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
  * axes: light/display-heavy/chromatic-orange · copy: verbatim (the owner's drinks menu) · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, five stickers in motion is loud for a still theme; they float slowly (9 to 12s), stop off-screen and under reduced motion, and carry a pause control */
 /* Hallmark · answered F20 · a price list reads down in two columns; an odd count of drinks leaves one on the last row by nature */
@@ -50,8 +50,8 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .wordmark:focus-visible, .nav__links a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
 /* ---------- hero: the sticker poster ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 66px); display: grid; place-items: center; background: var(--color-accent-2); color: var(--color-accent-2-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
-.hero::before { content: ""; position: absolute; left: 0; bottom: 0; width: min(40%, 34rem); height: 55%; background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.45; pointer-events: none; z-index: -1; }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 66px); display: grid; place-items: center; background-color: var(--color-accent-2); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar.webp"); background-size: cover; background-position: 50% 50%; color: var(--color-accent-2-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.hero::before { content: ""; position: absolute; left: 0; bottom: 0; mix-blend-mode: multiply; width: min(40%, 34rem); height: 55%; background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.45; pointer-events: none; z-index: -1; }
 .hero::after { content: ""; position: absolute; right: 0; top: 0; width: min(30%, 26rem); height: 40%; background-image: radial-gradient(var(--color-accent) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.35; pointer-events: none; z-index: -1; }
 .hero__stage { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding-block: var(--space-3xl); }
 .hero__mark {
@@ -202,7 +202,7 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
-  .hero { min-height: min(calc(100dvh - 66px), 52rem); }
+  .hero { min-height: min(calc(100dvh - 66px), 52rem); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar-tall.webp"); }
   .hero__stage { padding-block: var(--space-4xl); }
   .sticker--cappuccino { left: 4%; top: 4%; }
   .sticker--acai-lotus { right: 5%; top: 5%; }
