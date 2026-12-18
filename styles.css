@@ -1,7 +1,8 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Carnival (deal 3/3, seed caf-bar-nchen-urbaner-0b2b·394d4de3·2026-12-18·r0) · job: visit · draw: 0d411b
- * hero: Poster (a full-bleed diptych, day room and night bar) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the Tag/Abend diptych, echoed by the menu switcher that opens on the hour · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
- * axes: light/display-heavy/chromatic-orange · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+ * hero: Poster (a full-bleed diptych, day room and night bar) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the Tag/Abend diptych, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
+ * axes: light/display-heavy/chromatic-orange · copy: verbatim (the owner's drinks menu) · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, the sticky visit bar can sit on the plate; it slides in only once the hero has scrolled past */
+/* Hallmark · answered F20 · a price list reads down in two columns; an odd count of drinks leaves one on the last row by nature */
 /* Hallmark · dismissed F4 · the inked tab is the selected state of the Tag/Abend switcher, not a second primary button */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -77,13 +78,37 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .seg button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; position: relative; z-index: var(--z-raised); }
 .seg button:disabled { opacity: 0.55; cursor: not-allowed; }
 html:not(.js) .seg { display: none; }
+html:not(.js) .karte__tabs { display: none; }
 html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
+.karte__tabs { margin-bottom: var(--space-xl); }
+.seg--scroll { display: flex; flex-wrap: wrap; gap: var(--space-sm); border: 0; box-shadow: none; background: transparent; }
+.seg--scroll button { border: var(--rule-bar) solid var(--color-ink); box-shadow: 3px 3px 0 var(--color-ink); background: var(--color-paper); }
+.seg--scroll button + button { border-left: var(--rule-bar) solid var(--color-ink); }
+.seg--scroll button:active { box-shadow: 1px 1px 0 var(--color-ink); }
+.karte__panel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; }
+.karte__cat { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.js .karte__cat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.karte__sub { margin: var(--space-xl) 0 var(--space-sm); font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-muted); }
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; border-bottom: var(--rule-bar) solid var(--color-accent-2); }
+.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-content: start; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-accent-2); }
+.prices__name { font-size: var(--text-lg); font-weight: 500; line-height: 1.35; min-width: 0; }
+.prices__name sup { font-size: 0.6em; font-weight: 400; color: var(--color-muted); }
+.prices__price { font-size: var(--text-lg); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prices small { grid-column: 1 / -1; margin-top: var(--space-2xs); font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); }
+.karte__legend { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-ink-2); }
+.karte__legend summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 0.2em; cursor: pointer; }
+.karte__legend summary:hover { color: var(--color-accent-2); }
+.karte__legend summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.karte__legend dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs) var(--space-lg); margin: var(--space-md) 0; }
+.karte__legend dl div { display: flex; gap: var(--space-xs); }
+.karte__legend dt { font-weight: 500; min-width: 2.5ch; }
+.karte__legend dd { margin: 0; }
+.karte__legend p { max-width: 75ch; }
 
 .rows { margin: 0; border-bottom: var(--rule-bar) solid var(--color-accent-2); }
 .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); border-top: var(--rule-bar) solid var(--color-accent-2); }
 .row dt { grid-column: 1 / span 4; font: 800 var(--text-2xl)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); }
 .row dd { grid-column: 5 / -1; margin: 0; font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
-.karte__note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- teller: three dishes ---------- */
 .teller { padding-block: var(--section-gap-s) var(--section-gap); }
@@ -100,20 +125,8 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 .togo__inner { position: relative; z-index: var(--z-raised); }
 .togo__line { max-width: 14ch; font-size: clamp(3.5rem, 8vw, 8rem); line-height: 1; }
 .togo .lead { margin-top: var(--space-lg); color: var(--color-accent-2-ink); max-width: 46ch; }
-
-/* ---------- räume: the rail ---------- */
-.raeume { padding-block: var(--section-gap-l) var(--section-gap); }
-.raeume h2 { margin-bottom: var(--space-2xl); }
-.rail {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 24%); gap: var(--gap-columns);
-  margin: 0; padding: 0 0 var(--space-lg); list-style: none;
-  padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
-  scroll-padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin;
-}
-.rail > li { scroll-snap-align: start; padding-right: var(--space-2xs); }
-.rail .photo { aspect-ratio: 3 / 4; }
-.rail:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.btn--on-band { margin-top: var(--space-xl); }
+.btn--on-band:focus-visible { outline-color: var(--color-focus-on-band); }
 
 /* ---------- anfahrt: the close ---------- */
 .anfahrt { padding-block: var(--section-gap) var(--section-gap-l); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-ink); }
@@ -167,13 +180,14 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
   .hero__pic { aspect-ratio: 3 / 4; height: auto; }
   .hero__stage { margin-top: calc(-1 * var(--space-xl)); padding-block: 0 var(--space-2xl); }
   .hero__plate { padding: var(--space-lg); box-shadow: var(--shadow-card); }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .karte__legend dl { grid-template-columns: minmax(0, 1fr); }
   .row dt { grid-column: 1 / -1; }
   .row dd { grid-column: 1 / -1; }
   .rows--visit .row dt, .rows--visit .row dd { grid-column: 1 / -1; }
   .teller__head h2, .teller__head .lead { grid-column: 1 / -1; }
   .teller__set { grid-template-columns: minmax(0, 1fr); }
   .teller__set li:nth-child(2) { transform: none; }
-  .rail { grid-auto-columns: minmax(15rem, 70%); }
   .anfahrt__head, .rows--visit { grid-column: 1 / -1; }
   .visit-bar__addr { display: none; }
   .visit-bar .btn { margin-left: auto; }

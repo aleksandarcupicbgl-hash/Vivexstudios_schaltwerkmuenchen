@@ -1,6 +1,6 @@
-// Karte: Tag / Abend switcher. Without script both panels show in order.
+// Getränkekarte: one category at a time. Without script every category shows in order.
 (() => {
-  const tabs = [...document.querySelectorAll('.seg [role="tab"]')];
+  const tabs = [...document.querySelectorAll('.karte__tabs [role="tab"]')];
   if (!tabs.length) return;
   const select = (tab, focus) => {
     tabs.forEach((t) => {
@@ -12,7 +12,8 @@
     if (focus) tab.focus();
   };
   const hour = new Date().getHours();
-  select(hour >= 17 || hour < 4 ? tabs[1] : tabs[0], false);
+  const evening = hour >= 17 || hour < 4;
+  select(document.getElementById(evening ? 'tab-spritz' : 'tab-kaffee') || tabs[0], false);
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(t, false));
     t.addEventListener('keydown', (e) => {
@@ -22,6 +23,14 @@
       select(tabs[(i + d + tabs.length) % tabs.length], true);
     });
   });
+  // Links elsewhere on the page that open a category, e.g. the to-go band.
+  document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', (e) => {
+    const tab = document.getElementById(a.dataset.tab);
+    if (!tab) return;
+    e.preventDefault();
+    select(tab, false);
+    document.getElementById('karte').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
 })();
 
 // Visit bar: slides in once the hero has scrolled past.

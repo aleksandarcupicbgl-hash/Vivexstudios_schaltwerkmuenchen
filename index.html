@@ -19,7 +19,6 @@
     <nav aria-label="Hauptnavigation">
       <ul class="nav__links">
         <li><a href="#karte">Karte</a></li>
-        <li><a href="#raeume">Räume</a></li>
         <li><a href="#anfahrt">Anfahrt</a></li>
       </ul>
     </nav>
@@ -53,32 +52,184 @@
     <div class="container">
       <div class="karte__head">
         <h2 id="karte-title">Von der Siebträger&shy;maschine bis zum Gin.</h2>
-        <div class="seg" role="tablist" aria-label="Karte nach Tageszeit">
-          <button type="button" role="tab" id="tab-tag" aria-controls="panel-tag" aria-selected="true">Am Tag</button>
-          <button type="button" role="tab" id="tab-abend" aria-controls="panel-abend" aria-selected="false" tabindex="-1">Am Abend</button>
+      </div>
+      <div class="karte__tabs">
+        <div class="seg seg--scroll" role="tablist" aria-label="Getränkekarte">
+          <button type="button" role="tab" id="tab-kaffee" aria-controls="panel-kaffee" aria-selected="true">Kaffee</button>
+          <button type="button" role="tab" id="tab-tee" aria-controls="panel-tee" aria-selected="false" tabindex="-1">Tee</button>
+          <button type="button" role="tab" id="tab-ohne" aria-controls="panel-ohne" aria-selected="false" tabindex="-1">Alkoholfrei</button>
+          <button type="button" role="tab" id="tab-bier" aria-controls="panel-bier" aria-selected="false" tabindex="-1">Bier</button>
+          <button type="button" role="tab" id="tab-spritz" aria-controls="panel-spritz" aria-selected="false" tabindex="-1">Spritz</button>
+          <button type="button" role="tab" id="tab-long" aria-controls="panel-long" aria-selected="false" tabindex="-1">Longdrinks</button>
+          <button type="button" role="tab" id="tab-wein" aria-controls="panel-wein" aria-selected="false" tabindex="-1">Wein</button>
+          <button type="button" role="tab" id="tab-schnaps" aria-controls="panel-schnaps" aria-selected="false" tabindex="-1">Schnaps</button>
+          <button type="button" role="tab" id="tab-togo" aria-controls="panel-togo" aria-selected="false" tabindex="-1">To go</button>
         </div>
       </div>
-
-      <div class="karte__panel" role="tabpanel" id="panel-tag" aria-labelledby="tab-tag">
-        <dl class="rows">
-          <div class="row"><dt>Kaffee</dt><dd>Cappuccino und Latte mit Latte Art, Espresso, auch im Becher zum Mitnehmen</dd></div>
-          <div class="row"><dt>Matcha</dt><dd>Iced Matcha Latte auf Erdbeerpüree</dd></div>
-          <div class="row"><dt>Açaí</dt><dd>Im Becher geschichtet mit Chia&shy;pudding, Granola, Beeren und Banane</dd></div>
-          <div class="row"><dt>Bowls</dt><dd>Poke-Bowl mit Lachs und Salat mit gebratenem Hähnchen</dd></div>
-          <div class="row"><dt>Heiß</dt><dd>Heiße Schokolade mit Sahne, frischer Ingwertee, heiße Zitrone, Grog</dd></div>
-        </dl>
+      <div class="karte__panel" role="tabpanel" id="panel-kaffee" aria-labelledby="tab-kaffee" tabindex="0">
+        <h3 class="karte__cat">Kaffee</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Kaffee</span><span class="prices__price">3,20 €</span></li>
+          <li><span class="prices__name">Cappuccino</span><span class="prices__price">3,50 €</span></li>
+          <li><span class="prices__name">Milchkaffee <sup>G</sup></span><span class="prices__price">3,80 €</span></li>
+          <li><span class="prices__name">Latte Macchiato <sup>G</sup></span><span class="prices__price">4,20 €</span></li>
+          <li><span class="prices__name">Entkoffeinierter Espresso</span><span class="prices__price">2,20 €</span></li>
+          <li><span class="prices__name">Espresso</span><span class="prices__price">2,20 €</span></li>
+          <li><span class="prices__name">Espresso Macchiato <sup>G</sup></span><span class="prices__price">2,30 €</span></li>
+          <li><span class="prices__name">Doppelter Espresso</span><span class="prices__price">3,80 €</span></li>
+          <li><span class="prices__name">Doppelter Espresso Macchiato <sup>G</sup></span><span class="prices__price">4,00 €</span></li>
+          <li><span class="prices__name">Iced Coffee &amp; Milk <sup>G</sup></span><span class="prices__price">4,30 €</span></li>
+          <li><span class="prices__name">Eiskaffee <sup>G</sup></span><span class="prices__price">5,80 €</span></li>
+          <li><span class="prices__name">Heiße Schokolade <sup>G</sup></span><span class="prices__price">4,70 €</span></li>
+          <li><span class="prices__name">Heiße Schokolade mit Sahne <sup>G</sup></span><span class="prices__price">5,00 €</span></li>
+          <li><span class="prices__name">Heiße Schokolade mit Rum &amp; Sahne <sup>G</sup></span><span class="prices__price">6,50 €</span></li>
+          <li><span class="prices__name">Affogato <sup>G</sup></span><span class="prices__price">4,50 €</span><small>mit Vanilleeis</small></li>
+          <li><span class="prices__name">Corretto</span><span class="prices__price">3,80 €</span></li>
+          <li><span class="prices__name">Heiße Milch mit Honig <sup>G</sup></span><span class="prices__price">3,70 €</span></li>
+        </ul>
+        <h4 class="karte__sub">Extras</h4>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Hafermilch <sup>A3</sup></span><span class="prices__price">+ 0,50 €</span></li>
+          <li><span class="prices__name">Coffee-Sirup</span><span class="prices__price">+ 1,50 €</span><small>Vanille, Karamell oder Haselnuss (Haselnuss [H]), 0 % Zucker</small></li>
+        </ul>
       </div>
-
-      <div class="karte__panel" role="tabpanel" id="panel-abend" aria-labelledby="tab-abend">
-        <dl class="rows">
-          <div class="row"><dt>Spritz</dt><dd>Aperol, Campari, Sarti und Hugo mit frischer Minze</dd></div>
-          <div class="row"><dt>Longdrinks</dt><dd>Gin mit Gordon’s oder Tanqueray, Cuba Libre, Campari Orange, Absolut Vodka</dd></div>
-          <div class="row"><dt>Wein</dt><dd>Prosecco Frizzante, Rosé, Merlot, Grüner Veltliner, Chardonnay, Weinschorle</dd></div>
-          <div class="row"><dt>Bier</dt><dd>Erdinger Weißbräu, an der Theke und zum Mitnehmen</dd></div>
-          <div class="row"><dt>Ohne</dt><dd>Fritz-Kola und Fritz-Limo, im Winter Glühwein</dd></div>
-        </dl>
+      <div class="karte__panel" role="tabpanel" id="panel-tee" aria-labelledby="tab-tee" tabindex="0">
+        <h3 class="karte__cat">Tee</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Heiße Zitrone</span><span class="prices__price">4,60 €</span><small>frisch gepresster Zitronensaft, frische Minze &amp; Honig</small></li>
+          <li><span class="prices__name">Frischer Minztee</span><span class="prices__price">4,60 €</span><small>mit Limette &amp; Honig</small></li>
+          <li><span class="prices__name">Grog</span><span class="prices__price">4,90 €</span></li>
+          <li><span class="prices__name">Teeauswahl</span><span class="prices__price">3,60 €</span><small>Kamille, Grüntee, Kräuter-Mix, Rooibos, Darjeeling oder Früchte</small></li>
+          <li><span class="prices__name">Honig</span><span class="prices__price">+ 1,50 €</span><small>Extra-Portion</small></li>
+        </ul>
       </div>
-      <p class="karte__note">Preise stehen auf den Kreidetafeln an der Theke.</p>
+      <div class="karte__panel" role="tabpanel" id="panel-ohne" aria-labelledby="tab-ohne" tabindex="0">
+        <h3 class="karte__cat">Alkoholfrei</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Tafelwasser mit oder ohne Kohlensäure</span><span class="prices__price">ab 2,50 €</span><small>0,2 l 2,50 €, 0,5 l 3,50 €</small></li>
+          <li><span class="prices__name">Fritz-Kola <sup>1,2</sup></span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Fritz-Kola Superzero <sup>1,2,4,5</sup></span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Fritz-Kola Light <sup>1,2,4,5</sup></span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Fritz-Limo Orange <sup>1,6</sup></span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Rhabarberschorle</span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">BIO Apfelschorle</span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">BIO Ananas-Limetten-Schorle</span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Honigmelonen-Limonade</span><span class="prices__price">3,70 €</span><small>0,33 l</small></li>
+          <li><span class="prices__name">Minz-Limonade</span><span class="prices__price">4,50 €</span><small>Soda, frisch gepresste Limonade &amp; frische Minze, 0,4 l</small></li>
+          <li><span class="prices__name">Saft</span><span class="prices__price">ab 3,30 €</span><small>Maracuja, naturtrüber Apfel, Orange, Rhabarber, Johannisbeere, Cranberry oder Holunder, 0,2 l 3,30 €, 0,5 l 5,20 €</small></li>
+          <li><span class="prices__name">Saftschorle</span><span class="prices__price">ab 2,70 €</span><small>0,2 l 2,70 €, 0,5 l 4,20 €</small></li>
+          <li><span class="prices__name">Hauslimonade</span><span class="prices__price">4,80 €</span><small>Birne-Ingwer, Erdbeer-Limette, Schwarze Johannisbeere-Rosmarin, Pfirsich-Vanille, Ingwer, 0,4 l</small></li>
+          <li><span class="prices__name">Frisch gepresster Orangensaft</span><span class="prices__price">5,80 €</span><small>0,2 l</small></li>
+          <li><span class="prices__name">Thomas Henry</span><span class="prices__price">4,00 €</span><small>Bitter Lemon [3], Ginger Ale, Tonic [3], 0,2 l</small></li>
+          <li><span class="prices__name">Crodino <sup>1</sup></span><span class="prices__price">3,80 €</span><small>Rosso oder Biondo auf Eis, 0,098 l</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-bier" aria-labelledby="tab-bier" tabindex="0">
+        <h3 class="karte__cat">Bier</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Augustiner Flaschenbier <sup>A1</sup></span><span class="prices__price">4,20 €</span><small>0,5 l</small></li>
+          <li><span class="prices__name">Augustiner alkoholfrei <sup>A1</sup></span><span class="prices__price">4,20 €</span><small>0,5 l</small></li>
+          <li><span class="prices__name">Bäcks</span><span class="prices__price">3,90 €</span><small>0,33 l oder 0,5 l</small></li>
+          <li><span class="prices__name">Erdinger Helles</span><span class="prices__price">3,50 €</span><small>0,33l</small></li>
+          <li><span class="prices__name">Erdinger Weißbier <sup>A1,A2</sup></span><span class="prices__price">4,40 €</span><small>0,5 l</small></li>
+          <li><span class="prices__name">Erdinger Weißbier alkoholfrei <sup>A1,A2</sup></span><span class="prices__price">4,40 €</span><small>0,5 l</small></li>
+          <li><span class="prices__name">Erdinger Brauhaus Naturradler <sup>A1</sup></span><span class="prices__price">4,20 €</span><small>0,5 l</small></li>
+          <li><span class="prices__name">Russ <sup>A1,A2</sup></span><span class="prices__price">4,50 €</span><small>Weißbier mit Zitronenlimonade, 0,5 l</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-spritz" aria-labelledby="tab-spritz" tabindex="0">
+        <h3 class="karte__cat">Spritz</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Aperol Spritz</span><span class="prices__price">7,90 €</span><small>mit Natursaft nach Wahl</small></li>
+          <li><span class="prices__name">Hugo</span><span class="prices__price">7,90 €</span><small>mit Natursaft nach Wahl</small></li>
+          <li><span class="prices__name">Campari Spritz</span><span class="prices__price">7,90 €</span><small>mit Natursaft nach Wahl</small></li>
+          <li><span class="prices__name">Sarti Spritz</span><span class="prices__price">7,90 €</span><small>mit Natursaft nach Wahl</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-long" aria-labelledby="tab-long" tabindex="0">
+        <h3 class="karte__cat">Longdrinks</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Gordon’s Dry Gin</span><span class="prices__price">8,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Tanqueray</span><span class="prices__price">9,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Tanqueray alkoholfrei</span><span class="prices__price">9,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Cuba Libre <sup>1,2</sup></span><span class="prices__price">9,00 €</span><small>Havana 3, 0,4 l</small></li>
+          <li><span class="prices__name">Jacky-Cola <sup>1,2</sup></span><span class="prices__price">9,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Campari Soda <sup>1</sup></span><span class="prices__price">9,50 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Campari Orange <sup>1</sup></span><span class="prices__price">10,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Absolut Vodka Classic</span><span class="prices__price">9,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Absolut Vodka Raspberry</span><span class="prices__price">10,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Absolut Vodka Wild Berry</span><span class="prices__price">10,00 €</span><small>0,4 l</small></li>
+          <li><span class="prices__name">Ron Barceló Gran Añejo Dark <sup>1</sup></span><span class="prices__price">5,50 €</span><small>0,2 l</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-wein" aria-labelledby="tab-wein" tabindex="0">
+        <h3 class="karte__cat">Wein</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Serena Prosecco Frizzante DOC Treviso <sup>O</sup></span><span class="prices__price">ab 4,30 €</span><small>Venetien, 0,1 l 4,30 €, 0,2 l 6,50 €, 0,75 l 18,50 €</small></li>
+          <li><span class="prices__name">Tasca Regaleali Le Rosé <sup>O</sup></span><span class="prices__price">ab 3,90 €</span><small>Sizilien, 0,1 l 3,90 €, 0,2 l 7,20 €, 0,75 l 19,50 €</small></li>
+          <li><span class="prices__name">Aimery Merlot Vin du Pays d’Oc <sup>O</sup></span><span class="prices__price">ab 3,80 €</span><small>Languedoc, 0,1 l 3,80 €, 0,2 l 6,80 €, 1,0 l 22,50 €</small></li>
+          <li><span class="prices__name">Bretz Cuvée Cabernet Sauvignon / St. Laurent / Spätburgunder <sup>O</sup></span><span class="prices__price">ab 4,20 €</span><small>Rheinhessen, 0,1 l 4,20 €, 0,2 l 7,50 €, 0,75 l 22,50 €</small></li>
+          <li><span class="prices__name">Hagn Grüner Veltliner Ried Antlasbergen <sup>O</sup></span><span class="prices__price">ab 4,50 €</span><small>Weinviertel, 0,1 l 4,50 €, 0,2 l 8,00 €, 0,75 l 24,00 €</small></li>
+          <li><span class="prices__name">Maison Wessmann Hot Blood Chardonnay <sup>O</sup></span><span class="prices__price">ab 4,20 €</span><small>Languedoc / Pays d’Oc, 0,1 l 4,20 €, 0,2 l 7,50 €, 0,75 l 22,50 €</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-schnaps" aria-labelledby="tab-schnaps" tabindex="0">
+        <h3 class="karte__cat">Schnaps</h3>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Lantenhammer</span><span class="prices__price">5,50 €</span><small>Haselnuss [H] oder Williams-Birne, 2 cl</small></li>
+          <li><span class="prices__name">Jägermeister</span><span class="prices__price">3,00 €</span></li>
+          <li><span class="prices__name">Frangelico <sup>H</sup></span><span class="prices__price">3,00 €</span></li>
+          <li><span class="prices__name">Ramazotti</span><span class="prices__price">3,50 €</span></li>
+          <li><span class="prices__name">Bailey’s <sup>G</sup></span><span class="prices__price">3,60 €</span></li>
+          <li><span class="prices__name">Tequila</span><span class="prices__price">3,50 €</span><small>weiß oder braun, 2 cl</small></li>
+          <li><span class="prices__name">Absolut Vodka</span><span class="prices__price">3,50 €</span><small>2 cl</small></li>
+          <li><span class="prices__name">Grappa Nino</span><span class="prices__price">5,20 €</span><small>2cl</small></li>
+        </ul>
+      </div>
+      <div class="karte__panel" role="tabpanel" id="panel-togo" aria-labelledby="tab-togo" tabindex="0">
+        <h3 class="karte__cat">To go</h3>
+        <h4 class="karte__sub">Heiße Getränke im Becher</h4>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Kaffee</span><span class="prices__price">2,80 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Cappuccino <sup>G</sup></span><span class="prices__price">3,20 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Milchkaffee <sup>G</sup></span><span class="prices__price">3,50 €</span><small>400 ml</small></li>
+          <li><span class="prices__name">Latte Macchiato <sup>G</sup></span><span class="prices__price">3,80 €</span><small>400 ml</small></li>
+          <li><span class="prices__name">Doppelter Espresso</span><span class="prices__price">3,50 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Macchiato <sup>G</sup></span><span class="prices__price">3,70 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Heiße Schokolade <sup>G</sup></span><span class="prices__price">4,40 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Heiße Schokolade mit Sahne <sup>G</sup></span><span class="prices__price">4,60 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Heiße Schokolade mit Rum &amp; Sahne <sup>G</sup></span><span class="prices__price">5,50 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Affogato <sup>G</sup></span><span class="prices__price">3,90 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Eiskaffee <sup>G</sup></span><span class="prices__price">5,00 €</span><small>200 ml</small></li>
+          <li><span class="prices__name">Eiskaffee mit Sahne <sup>G</sup></span><span class="prices__price">5,50 €</span><small>400 ml</small></li>
+          <li><span class="prices__name">Iced Coffee &amp; Milk <sup>G</sup></span><span class="prices__price">4,00 €</span><small>200 ml</small></li>
+        </ul>
+        <h4 class="karte__sub">Tee im Becher</h4>
+        <ul class="prices" role="list">
+          <li><span class="prices__name">Heiße Zitrone</span><span class="prices__price">4,30 €</span><small>frisch gepresster Zitronensaft, frische Minze &amp; Honig</small></li>
+          <li><span class="prices__name">Frischer Minztee</span><span class="prices__price">4,30 €</span><small>mit Limette &amp; Honig</small></li>
+          <li><span class="prices__name">Grog</span><span class="prices__price">4,30 €</span></li>
+          <li><span class="prices__name">Teeauswahl</span><span class="prices__price">3,30 €</span><small>Kamille, Grüntee, Kräuter-Mix, Rooibos, Darjeeling oder Früchte</small></li>
+        </ul>
+      </div>
+      <details class="karte__legend">
+        <summary>Allergene und Zusatzstoffe</summary>
+        <dl>
+          <div><dt>A1</dt><dd>Gerstenmalz (glutenhaltig)</dd></div>
+          <div><dt>A2</dt><dd>Weizenmalz (glutenhaltig)</dd></div>
+          <div><dt>A3</dt><dd>Hafer (glutenhaltig)</dd></div>
+          <div><dt>G</dt><dd>Milch, Laktose</dd></div>
+          <div><dt>H</dt><dd>Schalenfrüchte (z.&nbsp;B. Haselnuss)</dd></div>
+          <div><dt>O</dt><dd>Schwefeldioxid, Sulfite</dd></div>
+          <div><dt>1</dt><dd>mit Farbstoff</dd></div>
+          <div><dt>2</dt><dd>koffeinhaltig</dd></div>
+          <div><dt>3</dt><dd>chininhaltig</dd></div>
+          <div><dt>4</dt><dd>mit Süßungsmittel</dd></div>
+          <div><dt>5</dt><dd>enthält eine Phenylalaninquelle</dd></div>
+          <div><dt>6</dt><dd>mit Antioxidationsmittel</dd></div>
+        </dl>
+        <p>Sulfite (O) stammen z.&nbsp;B. aus Wein, Prosecco oder Sekt. Bei Produkten mit wechselnder Rezeptur oder mehreren Varianten sind die aktuell verwendeten Lieferantenetiketten bzw. Produktspezifikationen maßgeblich.</p>
+      </details>
     </div>
   </section>
 
@@ -120,22 +271,9 @@
   <section class="togo" aria-labelledby="togo-title">
     <div class="container togo__inner">
       <h2 id="togo-title" class="togo__line">Alles geht auch zum Mitnehmen.</h2>
-      <p class="lead">Kaffee, Spritz, Bier, Fritz-Kola und heiße Getränke, über die Theke und raus auf die Straße.</p>
+      <p class="lead">Kaffee, Kakao und Tee gibt es im Becher, ein paar Cent günstiger als am Tisch.</p>
+      <a class="btn btn--on-band" href="#panel-togo" data-tab="tab-togo">To-go-Karte</a>
     </div>
-  </section>
-
-  <section class="raeume" id="raeume" aria-labelledby="raeume-title">
-    <div class="container">
-      <h2 id="raeume-title">Grüne Wand, roter Boden.</h2>
-    </div>
-    <ul class="rail" tabindex="0" role="list" aria-label="Fotos der Räume, seitlich scrollbar">
-      <li><figure><div class="photo" data-slot="raum-1" data-alt="Die Theke von der Seite"><img src="images/theke-front.webp" srcset="images/theke-front-640.webp 640w, images/theke-front.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Die Theke mit Siebträgermaschine, Mühle, Flaschenregal und rotem Herrnhuter Stern im Fenster"></div><figcaption>Die Theke mit Siebträger und Flaschenregal</figcaption></figure></li>
-      <li><figure><div class="photo" data-slot="raum-2" data-alt="Der helle Raum"><img src="images/raum-hell.webp" srcset="images/raum-hell-640.webp 640w, images/raum-hell.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Der helle Raum mit Sitzbank, Pendelleuchten und Blick durch die Tür zur Theke"></div><figcaption>Der helle Raum mit Bank und Blick zur Theke</figcaption></figure></li>
-      <li><figure><div class="photo" data-slot="raum-3" data-alt="Lounge-Ecke mit Sofa"><img src="images/theke-lounge.webp" srcset="images/theke-lounge-640.webp 640w, images/theke-lounge.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Ledersofa neben dem Fritz-Kola-Kühlschrank, dahinter die Stufen in den grünen Raum"></div><figcaption>Ledersofa neben dem Kühlschrank</figcaption></figure></li>
-      <li><figure><div class="photo" data-slot="raum-4" data-alt="Das Eckhaus von außen"><img src="images/aussen.webp" srcset="images/aussen-640.webp 640w, images/aussen.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Das gelbe Eckhaus mit violettem Schaltwerk-Schild, Bänken an der Fassade und Kreidetafel vor der Tür" style="object-position: 50% 60%"></div><figcaption>Die Ecke von außen, mit Bänken an der Fassade</figcaption></figure></li>
-      <li><figure><div class="photo" data-slot="raum-5" data-alt="Cappuccino mit Latte Art"><img src="images/cappuccino-2.webp" srcset="images/cappuccino-2-640.webp 640w, images/cappuccino-2.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="1200" height="1600" loading="lazy" alt="Cappuccino mit Latte Art auf dem Gitter der Siebträgermaschine"></div><figcaption>Cappuccino, direkt von der Maschine</figcaption></figure></li>
-      <li><figure><div class="photo" data-slot="raum-6" data-alt="Hugo mit Minze"><img src="images/spritz.webp" srcset="images/spritz-640.webp 640w, images/spritz.webp 1200w" sizes="(min-width: 60rem) 26vw, 80vw" width="872" height="1600" loading="lazy" alt="Hugo mit Limette, Minze und Eis im Weinglas auf der Theke" style="object-position: 50% 35%"></div><figcaption>Hugo mit Limette und Minze</figcaption></figure></li>
-    </ul>
   </section>
 
   <section class="anfahrt" id="anfahrt" aria-labelledby="anfahrt-title">
