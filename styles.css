@@ -1,10 +1,11 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Carnival (deal 3/3, seed caf-bar-nchen-urbaner-0b2b·394d4de3·2026-12-18·r0) · job: visit · draw: 0d411b
- * hero: Poster (a sticker canvas over the bar photographed in green duotone: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
+ * hero: Poster (a sticker canvas over the bar photographed in green duotone: the wordmark at poster size, the owner's drinks and one bowl cut out as comic stickers floating round it) · nav: edge-aligned · footer: mast · imagery: photographs, the owner's own 11 · signature: the floating sticker drinks, and the owner's name sprayed as a tag on the to-go band, around the graffiti wordmark, echoed by the drinks menu that opens on coffee by day and spritz by night · carnival: custom drop "schaltwerk" (the room: bottle-green wall as accent 2, graffiti orange as accent 1, green-black ink)
  * axes: light/display-heavy/chromatic-orange · copy: verbatim (the owner's drinks menu) · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, five stickers in motion is loud for a still theme; they float slowly (9 to 12s), stop off-screen and under reduced motion, and carry a pause control */
 /* Hallmark · answered F20 · a price list reads down in two columns; an odd count of drinks leaves one on the last row by nature */
 /* Hallmark · waive 6b · wordmark, line and actions centred under floating stickers · the owner asked for a centred sticker poster after their Slush reference, and the stickers break the axis */
 /* Hallmark · dismissed 23 · posture is full-palette as stamped: Carnival fills whole fields with its two accents, the green hero and the orange wordmark are those fields */
+/* Hallmark · answered F13 · the spray face is the one outlier with one role: the owner's name as a tag */
 /* Hallmark · dismissed F4 · the inked tab is the selected state of the Tag/Abend switcher, not a second primary button */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -149,7 +150,17 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 /* ---------- to go: the green band ---------- */
 .togo { position: relative; overflow: hidden; padding-block: var(--section-gap-s); background: var(--color-accent-2); color: var(--color-accent-2-ink); }
 .togo::after { content: ""; position: absolute; top: 0; right: 0; width: min(32%, 26rem); height: 60%; background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.5; pointer-events: none; }
-.togo__inner { position: relative; z-index: var(--z-raised); }
+.togo__inner { position: relative; z-index: var(--z-raised); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: center; }
+.togo__main { grid-column: 1 / span 7; }
+.togo__host { grid-column: 8 / -1; justify-self: center; text-align: center; }
+.tag {
+  margin: 0; font: 400 clamp(3.5rem, 7vw, 7rem)/0.95 var(--font-outlier); color: var(--color-accent);
+  text-shadow: 0.05em 0.05em 0 var(--color-ink); transform: rotate(-6deg); overflow-wrap: break-word; min-width: 0;
+}
+.togo__host-line { margin-top: var(--space-xl); font-size: var(--text-lead); color: var(--color-accent-2-ink); }
+.togo__host-line a { color: var(--color-accent-2-ink); font-weight: 500; white-space: nowrap; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.togo__host-line a:hover { color: var(--color-accent); }
+.togo__host-line a:focus-visible { outline: 3px solid var(--color-focus-on-band); outline-offset: 3px; }
 .togo__line { max-width: 14ch; font-size: clamp(3.5rem, 8vw, 8rem); line-height: 1; }
 .togo .lead { margin-top: var(--space-lg); color: var(--color-accent-2-ink); max-width: 46ch; }
 .btn--on-band { margin-top: var(--space-xl); }
@@ -211,6 +222,8 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
   .sticker--poke-bowl { right: 6%; bottom: 9%; }
   .hero__pause { bottom: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); }
   .hero__line { font-size: var(--text-2xl); }
+  .togo__main, .togo__host { grid-column: 1 / -1; }
+  .togo__host { justify-self: start; text-align: left; }
   .prices { grid-template-columns: minmax(0, 1fr); }
   .karte__legend dl { grid-template-columns: minmax(0, 1fr); }
   .row dt { grid-column: 1 / -1; }

@@ -1,6 +1,7 @@
 @font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("./fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/golos-text-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/golos-text-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik Spray Paint"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/rubik-spray-paint-latin-400-normal.woff2") format("woff2"); }
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -18,7 +19,7 @@
   --color-accent-ink: oklch(20% 0.040 160); --color-accent-2-ink: oklch(94% 0.028 80); --color-focus: oklch(38% 0.090 155);
   --color-focus-on-band: oklch(73% 0.180 52); --color-scrim: oklch(20% 0.040 160 / 0.55);
   --font-display: "Big Shoulders Display", Impact, sans-serif; --font-body: "Golos Text", system-ui, sans-serif;
-  --font-outlier: var(--font-body);
+  --font-outlier: "Rubik Spray Paint", var(--font-display);
   --radius-card: 2px; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: 4px 4px 0 var(--color-ink);
   --tracking-display: 0.015em; --display-weight: 800;
 }
