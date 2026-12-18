@@ -51,12 +51,12 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .wordmark:focus-visible, .nav__links a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
 /* ---------- hero: the sticker poster ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 66px); display: grid; place-items: center; background-color: var(--color-accent-2); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar.webp"); background-size: cover; background-position: 50% 50%; color: var(--color-accent-2-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 66px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "l c r"; align-items: stretch; padding-block: var(--space-xl) var(--space-3xl); background-color: var(--color-accent-2); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar.webp"); background-size: cover; background-position: 50% 50%; color: var(--color-accent-2-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
 .hero::before { content: ""; position: absolute; left: 0; bottom: 0; mix-blend-mode: multiply; width: min(40%, 34rem); height: 55%; background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.45; pointer-events: none; z-index: -1; }
 .hero::after { content: ""; position: absolute; right: 0; top: 0; width: min(30%, 26rem); height: 40%; background-image: radial-gradient(var(--color-accent) 1.5px, transparent 1.5px); background-size: 12px 12px; opacity: 0.35; pointer-events: none; z-index: -1; }
-.hero__stage { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding-block: var(--space-3xl); }
+.hero__stage { grid-area: c; align-self: center; width: auto; max-width: none; position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding-block: var(--space-xl); padding-inline: 0; }
 .hero__mark {
-  max-width: none; white-space: nowrap; font-size: clamp(3.5rem, 17.5vw, 17rem); line-height: 1; letter-spacing: 0.01em;
+  max-width: none; white-space: nowrap; font-size: clamp(3.5rem, 12.5vw, 13rem); line-height: 1; letter-spacing: 0.01em;
   color: var(--color-accent); -webkit-text-stroke: 0.035em var(--color-ink); paint-order: stroke fill;
   text-shadow: 0.05em 0.05em 0 var(--color-ink);
 }
@@ -64,13 +64,15 @@ figcaption { margin-top: var(--space-md); font-size: var(--text-sm); font-weight
 .hero .actions { justify-content: center; margin-top: var(--space-xl); }
 .hero .btn:focus-visible { outline-color: var(--color-focus-on-band); }
 
-.hero__stickers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.sticker { position: absolute; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); animation: float var(--float-dur, 9s) var(--ease-in-out) var(--float-delay, 0s) infinite alternate; }
-.sticker--cappuccino { --r: -12deg; --float-dur: 9s; width: clamp(5.5rem, 12vw, 12rem); left: 9%; top: 8%; }
-.sticker--acai-lotus { --r: 10deg; --float-dur: 10s; --float-delay: -3s; width: clamp(5rem, 11vw, 11rem); right: 10%; top: 6%; }
-.sticker--hugo { --r: 8deg; --float-dur: 11s; --float-delay: -6s; width: clamp(3.5rem, 7vw, 7rem); right: 5%; top: 40%; }
-.sticker--matcha { --r: -8deg; --float-dur: 10s; --float-delay: -2s; width: clamp(4rem, 8vw, 8rem); left: 4%; bottom: 10%; }
-.sticker--poke-bowl { --r: 6deg; --float-dur: 12s; --float-delay: -5s; width: clamp(7rem, 15vw, 15rem); right: 14%; bottom: 6%; }
+.hero__side { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: var(--space-lg); padding-inline: var(--space-md); pointer-events: none; min-width: 0; }
+.hero__side--l { grid-area: l; }
+.hero__side--r { grid-area: r; }
+.sticker { display: block; max-width: 100%; height: auto; filter: drop-shadow(6px 6px 0 var(--color-ink)); animation: float var(--float-dur, 9s) var(--ease-in-out) var(--float-delay, 0s) infinite alternate; }
+.sticker--cappuccino { --r: -12deg; --float-dur: 9s; width: min(11rem, 17vmin); }
+.sticker--matcha { --r: -8deg; --float-dur: 10s; --float-delay: -2s; width: min(7rem, 11vmin); }
+.sticker--acai-lotus { --r: 10deg; --float-dur: 10s; --float-delay: -3s; width: min(8.5rem, 13vmin); }
+.sticker--hugo { --r: 8deg; --float-dur: 11s; --float-delay: -6s; width: min(4.5rem, 7vmin); }
+.sticker--poke-bowl { --r: 6deg; --float-dur: 12s; --float-delay: -5s; width: min(12rem, 19vmin); }
 @keyframes float {
   from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
   to { transform: translate3d(0, -18px, 0) rotate(calc(var(--r, 0deg) * -0.6)); }
@@ -213,13 +215,14 @@ html:not(.js) .karte__panel + .karte__panel { margin-top: var(--space-2xl); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
-  .hero { min-height: min(calc(100dvh - 66px), 52rem); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar-tall.webp"); }
-  .hero__stage { padding-block: var(--space-4xl); }
-  .sticker--cappuccino { left: 4%; top: 4%; }
-  .sticker--acai-lotus { right: 5%; top: 5%; }
-  .sticker--hugo { right: auto; left: 44%; top: 3%; }
-  .sticker--matcha { left: 3%; bottom: 7%; }
-  .sticker--poke-bowl { right: 6%; bottom: 9%; }
+  .hero { min-height: calc(100svh - 66px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "l" "c" "r"; padding-block: var(--space-lg) var(--space-3xl); background-image: linear-gradient(to bottom, transparent 40%, var(--color-scrim)), url("./images/hero-bar-tall.webp"); }
+  .hero__side { flex-direction: row; justify-content: space-around; align-items: center; padding-inline: var(--space-md); }
+  .hero__stage { padding-block: var(--space-lg); padding-inline: var(--gutter); }
+  .sticker--cappuccino { width: min(8rem, 28vw); }
+  .sticker--matcha { width: min(5rem, 17vw); }
+  .sticker--acai-lotus { width: min(6rem, 21vw); }
+  .sticker--hugo { width: min(3.25rem, 11vw); }
+  .sticker--poke-bowl { width: min(8rem, 28vw); }
   .hero__pause { bottom: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); }
   .hero__line { font-size: var(--text-2xl); }
   .togo__main, .togo__host { grid-column: 1 / -1; }
